@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Purchase Details</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+width:900px;
+margin:auto;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+table,th,td{
+
+border:1px solid gray;
+
+}
+
+th,td{
+
+padding:10px;
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Purchase Details</h1>
+
+<p>
+
+<b>Customer :</b>
+
+{{ purchase.customer.email }}
+
+</p>
+
+<p>
+
+<b>Purchase ID :</b>
+
+{{ purchase.id }}
+
+</p>
+
+<p>
+
+<b>Date :</b>
+
+{{ purchase.purchase_date }}
+
+</p>
+
+<table>
+
+<tr>
+
+<th>Product</th>
+
+<th>Quantity</th>
+
+<th>Unit Price</th>
+
+<th>Tax</th>
+
+<th>Total</th>
+
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>
+
+{{ item.product.name }}
+
+</td>
+
+<td>
+
+{{ item.quantity }}
+
+</td>
+
+<td>
+
+₹ {{ item.unit_price }}
+
+</td>
+
+<td>
+
+₹ {{ item.tax }}
+
+</td>
+
+<td>
+
+₹ {{ item.total }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<h2>Total : ₹ {{ purchase.total }}</h2>
+
+<br>
+
+<a href="{% url 'purchase_history' %}">
+
+Back to History
+
+</a>
+
+</body>
+
+</html>

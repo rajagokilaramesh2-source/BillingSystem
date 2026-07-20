@@ -1,0 +1,53 @@
+BillingSystem/
+
+│
+
+├── BillingSystem/
+
+│      settings.py
+
+│      urls.py
+
+│
+
+├── billing/
+
+│      admin.py
+
+│      models.py
+
+│      views.py
+
+│      urls.py
+
+│      forms.py
+
+│      utils.py
+
+│      tasks.py
+
+│
+
+├── templates/
+
+│      home.html
+
+│      invoice.html
+
+│      email_invoice.html
+
+│      purchase_history.html
+
+│      purchase_detail.html
+
+│
+
+├── static/
+
+├── media/
+
+├── requirements.txt
+
+├── README.md
+
+└── manage.py

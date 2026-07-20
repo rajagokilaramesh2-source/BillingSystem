@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Invoice</title>
+</head>
+
+<body>
+
+<h2>Billing Invoice</h2>
+
+<hr>
+
+<p><strong>Purchase ID:</strong> {{ purchase.id }}</p>
+
+<p><strong>Customer:</strong> {{ purchase.customer.email }}</p>
+
+<p><strong>Date:</strong> {{ purchase.purchase_date }}</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+
+<tr>
+
+<th>Product</th>
+
+<th>Quantity</th>
+
+<th>Price</th>
+
+<th>Tax</th>
+
+<th>Total</th>
+
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>{{ item.product.name }}</td>
+
+<td>{{ item.quantity }}</td>
+
+<td>₹ {{ item.unit_price }}</td>
+
+<td>₹ {{ item.tax|floatformat:2 }}</td>
+
+<td>₹ {{ item.total|floatformat:2 }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<p><strong>Subtotal :</strong> ₹ {{ purchase.subtotal|floatformat:2 }}</p>
+
+<p><strong>GST :</strong> ₹ {{ purchase.tax|floatformat:2 }}</p>
+
+<p><strong>Grand Total :</strong> ₹ {{ purchase.total|floatformat:2 }}</p>
+
+<p><strong>Paid Amount :</strong> ₹ {{ purchase.paid_amount|floatformat:2 }}</p>
+
+<p><strong>Balance :</strong> ₹ {{ purchase.balance|floatformat:2 }}</p>
+
+<hr>
+
+<h3>Thank You for Shopping!</h3>
+
+</body>
+
+</html>

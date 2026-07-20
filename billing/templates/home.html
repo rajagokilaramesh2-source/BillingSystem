@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Billing System</title>
+
+    <style>
+
+        body{
+
+            font-family:Arial;
+
+            width:900px;
+
+            margin:auto;
+
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+        }
+
+        table,th,td{
+
+            border:1px solid gray;
+
+        }
+
+        th,td{
+
+            padding:10px;
+
+        }
+
+        input{
+
+            padding:6px;
+
+        }
+
+        button{
+
+            padding:8px 20px;
+
+            cursor:pointer;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Billing System</h1>
+
+{% if messages %}
+
+{% for message in messages %}
+
+<p style="color:red;">
+{{ message }}
+</p>
+
+{% endfor %}
+
+{% endif %}
+
+<form method="POST" action="{% url 'generate_bill' %}">
+
+{% csrf_token %}
+
+<p>
+
+Customer Email
+
+<br>
+
+{{ form.customer_email }}
+
+</p>
+
+<h3>Products</h3>
+
+<table id="productTable">
+
+<tr>
+
+<th>Product ID</th>
+
+<th>Quantity</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+<input
+type="text"
+name="product_id"
+required>
+
+</td>
+
+<td>
+
+<input
+type="number"
+name="quantity"
+min="1"
+required>
+
+</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<button
+type="button"
+onclick="addRow()">
+
+Add New
+
+</button>
+
+<br><br>
+
+<p>
+
+Paid Amount
+
+<br>
+
+{{ form.paid_amount }}
+
+</p>
+
+<button type="submit">
+
+Generate Bill
+
+</button>
+<br><br>
+
+<a href="{% url 'purchase_history' %}">
+
+View Previous Purchases
+
+</a>
+</form>
+
+<script>
+
+function addRow(){
+
+let table=document.getElementById("productTable");
+
+let row=table.insertRow();
+
+let c1=row.insertCell(0);
+
+let c2=row.insertCell(1);
+
+c1.innerHTML='<input type="text" name="product_id" required>';
+
+c2.innerHTML='<input type="number" name="quantity" min="1" required>';
+
+}
+
+</script>
+
+</body>
+
+</html>

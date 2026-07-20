@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice</title>
+    <style>
+        body{
+            font-family:Arial;
+            width:900px;
+            margin:auto;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+        table,th,td{
+            border:1px solid gray;
+        }
+        th,td{
+            padding:10px;
+            text-align:center;
+        }
+        h1,h2,h3{
+            text-align:center;
+        }
+        .summary{
+            width:400px;
+            float:right;
+            margin-top:20px;
+        }
+        .summary table{
+            width:100%;
+        }
+        .btn{
+            padding:10px 20px;
+            background:green;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Billing Invoice</h1>
+<hr>
+
+<h3>Customer Details</h3>
+<p>
+    <b>Email :</b>
+    {{ purchase.customer.email }}
+</p>
+<p>
+    <b>Purchase ID :</b>
+    {{ purchase.id }}
+</p>
+<p>
+    <b>Date :</b>
+    {{ purchase.purchase_date }}
+</p>
+<hr>
+
+<h2>Purchased Products</h2>
+<table>
+    <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Quantity</th>
+        <th>Unit Price</th>
+        <th>Tax</th>
+        <th>Total</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>
+            {{ item.product.product_id }}
+        </td>
+        <td>
+            {{ item.product.name }}
+        </td>
+        <td>
+            {{ item.quantity }}
+        </td>
+        <td>
+            ₹ {{ item.unit_price }}
+        </td>
+        <td>
+            ₹ {{ item.tax|floatformat:2 }}
+        </td>
+        <td>
+            ₹ {{ item.total|floatformat:2 }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+<div class="summary">
+    <table>
+        <tr>
+            <th>Subtotal</th>
+            <td>
+                ₹ {{ purchase.subtotal|floatformat:2 }}
+            </td>
+        </tr>
+        <tr>
+            <th>Total GST</th>
+            <td>
+                ₹ {{ purchase.tax|floatformat:2 }}
+            </td>
+        </tr>
+        <tr>
+            <th>Grand Total</th>
+            <td>
+                ₹ {{ purchase.total|floatformat:2 }}
+            </td>
+        </tr>
+        <tr>
+            <th>Paid Amount</th>
+            <td>
+                ₹ {{ purchase.paid_amount|floatformat:2 }}
+            </td>
+        </tr>
+        <tr>
+            <th>Balance</th>
+            <td>
+                ₹ {{ purchase.balance|floatformat:2 }}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div style="clear:both;"></div>
+
+<br><br>
+
+<h2>Return Denominations</h2>
+<table>
+    <tr>
+        <th>Denomination</th>
+        <th>Count</th>
+    </tr>
+    {% for note in denominations %}
+    <tr>
+        <td>
+            ₹ {{ note.value }}
+        </td>
+        <td>
+            {{ note.count }}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">
+            No balance to return
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if remaining > 0 %}
+<p style="color:red;">
+    Unable to return ₹{{ remaining }} because sufficient denominations are unavailable.
+</p>
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'home' %}" class="btn">
+    Create New Bill
+</a>
+
+</body>
+</html>

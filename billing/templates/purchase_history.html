@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Purchase History</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            width:900px;
+            margin:auto;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table,th,td{
+            border:1px solid gray;
+        }
+
+        th,td{
+            padding:10px;
+            text-align:center;
+        }
+
+        input{
+            padding:8px;
+            width:300px;
+        }
+
+        button{
+            padding:8px 20px;
+        }
+
+        a{
+            text-decoration:none;
+            color:blue;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Customer Purchase History</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="email"
+name="email"
+placeholder="Enter Customer Email"
+required>
+
+<button type="submit">
+
+Search
+
+</button>
+<a href="{% url 'home' %}">
+
+Back
+
+</a>
+</form>
+
+{% if purchases %}
+
+<h2>Purchases for {{ email }}</h2>
+
+<table>
+
+<tr>
+
+<th>Purchase ID</th>
+
+<th>Date</th>
+
+<th>Total</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+<td>{{ purchase.id }}</td>
+
+<td>{{ purchase.purchase_date }}</td>
+
+<td>₹ {{ purchase.total }}</td>
+
+<td>
+
+<a href="{% url 'purchase_detail' purchase.id %}">
+
+View Items
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</body>
+
+</html>
